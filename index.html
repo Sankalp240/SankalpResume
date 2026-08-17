@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sankalp Raj Srivastava — Senior Data & Analytics Consultant</title>
+<meta name="description" content="Sankalp Raj Srivastava — Senior Data & Analytics Consultant. Business Intelligence, Data Engineering, Reporting & Analytics." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1220;
+    --panel:#121B2E;
+    --panel-2:#16223A;
+    --paper:#F7F8FA;
+    --teal:#2DD4BF;
+    --amber:#F5A623;
+    --slate:#8A97AC;
+    --line: rgba(138,151,172,0.18);
+    --line-strong: rgba(138,151,172,0.32);
+    --text-ink: #E7ECF5;
+    --text-paper: #1B2333;
+    --radius: 10px;
+    --disp: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--ink);
+    color: var(--text-ink);
+    font-family: var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{ max-width: 1080px; margin:0 auto; padding: 0 28px; }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(11,18,32,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px; margin:0 auto; padding: 16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-id{
+    font-family: var(--mono); font-size: 13px; color: var(--teal);
+    letter-spacing: 0.06em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .nav-id .dot{ width:7px; height:7px; border-radius:50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+  nav.links{ display:flex; gap: 28px; }
+  nav.links a{
+    font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--slate); text-decoration:none; transition: color .2s ease;
+    position:relative; padding-bottom:2px;
+  }
+  nav.links a:hover, nav.links a:focus-visible{ color: var(--text-ink); }
+  nav.links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px;
+    background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  nav.links a:hover::after, nav.links a:focus-visible::after{ transform: scaleX(1); }
+  .nav-cta{
+    font-family: var(--mono); font-size: 12px; text-transform:uppercase; letter-spacing:.06em;
+    border:1px solid var(--line-strong); color: var(--text-ink); padding: 8px 14px; border-radius: 6px;
+    text-decoration:none; transition: all .2s ease; white-space:nowrap;
+  }
+  .nav-cta:hover{ border-color: var(--teal); color: var(--teal); }
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding: 76px 0 40px; border-bottom: 1px solid var(--line); }
+  .hero-eyebrow{
+    font-family: var(--mono); font-size: 12.5px; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{ content:""; width:24px; height:1px; background: var(--teal); }
+  h1{
+    font-family: var(--disp); font-weight:700; font-size: clamp(34px, 6vw, 56px);
+    letter-spacing: -0.01em; line-height: 1.05; color: var(--text-ink);
+    max-width: 15ch;
+  }
+  .hero-role{
+    font-family: var(--body); font-weight:500; font-size: clamp(16px, 2.2vw, 19px);
+    color: var(--slate); margin-top: 16px; max-width: 46ch;
+  }
+  .hero-role strong{ color: var(--text-ink); font-weight:600; }
+
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap: 10px; margin-top: 28px;
+  }
+  .chip{
+    font-family: var(--mono); font-size: 12.5px; color: var(--text-ink);
+    border: 1px solid var(--line-strong); padding: 7px 12px; border-radius: 999px;
+    display:flex; align-items:center; gap:7px; text-decoration:none;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .chip:hover{ border-color: var(--teal); background: rgba(45,212,191,0.06); }
+  .chip .k{ color: var(--amber); }
+
+  /* ---------- KPI DASHBOARD ---------- */
+  .kpi-grid{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:1px;
+    background: var(--line); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow:hidden; margin-top: 44px;
+  }
+  .kpi{
+    background: var(--panel); padding: 22px 20px 20px;
+    display:flex; flex-direction:column; gap: 10px; min-height: 128px;
+    position:relative;
+  }
+  .kpi-label{
+    font-family: var(--mono); font-size: 11px; text-transform:uppercase; letter-spacing:.09em; color: var(--slate);
+  }
+  .kpi-value{
+    font-family: var(--disp); font-weight:700; font-size: clamp(28px, 4vw, 36px); color: var(--text-ink);
+    display:flex; align-items:baseline; gap: 3px;
+  }
+  .kpi-value .unit{ font-size: 16px; color: var(--teal); font-weight:600; }
+  .kpi-bar{ height: 3px; width:100%; background: rgba(138,151,172,0.15); border-radius:2px; overflow:hidden; margin-top:auto; }
+  .kpi-bar > span{ display:block; height:100%; background: var(--teal); width:0%; transition: width 1.1s cubic-bezier(.4,0,.2,1); }
+  .kpi:nth-child(2) .kpi-bar > span{ background: var(--amber); }
+
+  @media (max-width: 760px){ .kpi-grid{ grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap: 20px;
+    margin-bottom: 34px; flex-wrap:wrap;
+  }
+  .section-tag{
+    font-family: var(--mono); font-size: 12px; color: var(--teal);
+    text-transform:uppercase; letter-spacing:.12em;
+  }
+  h2{
+    font-family: var(--disp); font-weight:600; font-size: clamp(22px, 3vw, 30px); color: var(--text-ink);
+    margin-top: 6px;
+  }
+  .reveal{ opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- SUMMARY ---------- */
+  .summary-panel{
+    background: var(--panel); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 30px 32px; position:relative;
+  }
+  .summary-panel::before{
+    content:"SUMMARY.LOG"; position:absolute; top:14px; right:18px;
+    font-family:var(--mono); font-size:10.5px; color:var(--line-strong); letter-spacing:.08em;
+  }
+  .summary-panel p{ font-size: 16.5px; color: var(--text-ink); max-width: 74ch; }
+  .summary-panel p .hl{ color: var(--teal); font-weight:600; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .role-card{
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+    margin-bottom: 22px; overflow:hidden;
+  }
+  .role-top{
+    padding: 22px 26px; display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;
+    border-bottom: 1px solid var(--line);
+  }
+  .role-title{ font-family: var(--disp); font-weight:600; font-size: 20px; color: var(--text-ink); }
+  .role-org{ font-family: var(--body); color: var(--teal); font-size: 14.5px; margin-top: 4px; font-weight:500; }
+  .role-dates{
+    font-family: var(--mono); font-size: 12.5px; color: var(--slate);
+    border: 1px solid var(--line-strong); padding: 5px 11px; border-radius: 999px; white-space:nowrap;
+  }
+  .role-body{ padding: 22px 26px 26px; }
+  .role-intro{ color: var(--slate); font-size: 14.5px; margin-bottom: 18px; max-width: 70ch; }
+
+  .engagement{ margin-bottom: 20px; }
+  .engagement:last-child{ margin-bottom:0; }
+  .engagement-head{
+    display:flex; justify-content:space-between; align-items:baseline; gap:14px; flex-wrap:wrap;
+    margin-bottom: 8px;
+  }
+  .engagement-name{ font-family: var(--mono); font-size: 13.5px; color: var(--amber); letter-spacing:.02em; }
+  .engagement-dates{ font-family: var(--mono); font-size: 11.5px; color: var(--slate); }
+  ul.bullets{ list-style:none; }
+  ul.bullets li{
+    position:relative; padding-left: 20px; font-size: 15px; color: var(--text-ink); margin-bottom: 8px;
+  }
+  ul.bullets li::before{
+    content:"›"; position:absolute; left:0; top:0; color: var(--teal); font-family: var(--mono); font-weight:600;
+  }
+  ul.bullets li:last-child{ margin-bottom:0; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 700px){ .skills-grid{ grid-template-columns: 1fr; } }
+  .skill-panel{
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 22px 24px;
+  }
+  .skill-panel-head{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+  }
+  .skill-id{
+    font-family: var(--mono); font-size: 11px; color: var(--ink); background: var(--teal);
+    padding: 2px 7px; border-radius:4px; font-weight:600; letter-spacing:.03em;
+  }
+  .skill-panel-title{ font-family: var(--disp); font-size: 15.5px; font-weight:600; color: var(--text-ink); }
+  .tag-row{ display:flex; flex-wrap:wrap; gap: 8px; }
+  .tag{
+    font-family: var(--mono); font-size: 12px; color: var(--text-ink);
+    background: var(--panel-2); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px;
+  }
+
+  /* ---------- EDUCATION / CERT ---------- */
+  .ed-grid{ display:grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  @media (max-width: 760px){ .ed-grid{ grid-template-columns: 1fr; } }
+  .ed-list{ display:flex; flex-direction:column; gap:14px; }
+  .ed-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+    border-bottom: 1px solid var(--line); padding-bottom: 14px; flex-wrap:wrap;
+  }
+  .ed-row:last-child{ border-bottom:none; padding-bottom:0; }
+  .ed-degree{ font-size: 15px; color: var(--text-ink); font-weight:500; }
+  .ed-school{ font-size: 13.5px; color: var(--slate); margin-top:2px; }
+  .ed-year{ font-family: var(--mono); font-size: 12.5px; color: var(--slate); white-space:nowrap; }
+  .cert-card{
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+    padding: 22px; display:flex; flex-direction:column; gap:10px; justify-content:center;
+  }
+  .cert-badge{
+    width:38px; height:38px; border-radius:8px; background: rgba(45,212,191,0.12);
+    color: var(--teal); display:flex; align-items:center; justify-content:center;
+    font-family: var(--mono); font-weight:700; font-size:13px; border:1px solid rgba(45,212,191,0.3);
+  }
+  .cert-name{ font-size:14px; color: var(--text-ink); font-weight:500; }
+  .cert-sub{ font-family: var(--mono); font-size: 11.5px; color: var(--slate); }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{ padding: 64px 0 48px; }
+  .contact-panel{
+    background: linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 100%);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 44px 40px; text-align:center;
+  }
+  .contact-panel h2{ margin-bottom: 12px; }
+  .contact-panel p{ color: var(--slate); font-size:15px; max-width: 52ch; margin: 0 auto 26px; }
+  .btn-row{ display:flex; gap: 14px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    font-family: var(--mono); font-size: 13px; text-transform:uppercase; letter-spacing:.06em;
+    padding: 13px 24px; border-radius: 7px; text-decoration:none; transition: all .2s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{ background: var(--teal); color: var(--ink); font-weight:600; }
+  .btn-primary:hover{ background:#5fe4d4; }
+  .btn-ghost{ border:1px solid var(--line-strong); color: var(--text-ink); }
+  .btn-ghost:hover{ border-color: var(--teal); color: var(--teal); }
+  .foot-meta{
+    text-align:center; margin-top: 32px; font-family: var(--mono); font-size: 11.5px; color: var(--slate);
+  }
+
+  /* ---------- MOBILE NAV ---------- */
+  @media (max-width: 780px){
+    nav.links{ display:none; }
+    .nav-cta{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    header.nav, .contact-panel .btn-row, .foot-meta{ display:none; }
+    body{ background:#fff; color:#111; }
+    section{ break-inside: avoid; border-color:#ccc; }
+    .kpi, .role-card, .summary-panel, .skill-panel, .cert-card{ background:#fff; border-color:#ccc; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-id"><span class="dot"></span>SANKALP.RAJ — STATUS: OPEN TO WORK</div>
+    <nav class="links">
+      <a href="#summary">Summary</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </nav>
+    <a class="nav-cta" href="mailto:contactsankalpraj@gmail.com">Get in touch</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" style="border-bottom:none; padding-bottom:0;">
+      <p class="hero-eyebrow">Senior Data & Analytics Consultant</p>
+      <h1>Sankalp Raj Srivastava</h1>
+      <p class="hero-role">Business Intelligence · Data Engineering · Reporting & Analytics — turning <strong>regulated, messy, high-stakes data</strong> into dashboards executives actually use.</p>
+
+      <div class="contact-row">
+        <a class="chip" href="mailto:contactsankalpraj@gmail.com"><span class="k">@</span>contactsankalpraj@gmail.com</a>
+        <a class="chip" href="tel:+353894758659"><span class="k">#</span>+353 89 475 8659</a>
+        <a class="chip" href="https://www.linkedin.com/in/sankalpraj" target="_blank" rel="noopener"><span class="k">in/</span>sankalpraj</a>
+        <span class="chip"><span class="k">loc</span>Dublin, Ireland</span>
+        <span class="chip"><span class="k">visa</span>Stamp 4</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-label">Experience</span>
+          <span class="kpi-value" data-target="8" data-suffix="+"><span class="num">0</span><span class="unit">yrs</span></span>
+          <div class="kpi-bar"><span data-fill="88"></span></div>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Sectors served</span>
+          <span class="kpi-value" data-target="5"><span class="num">0</span></span>
+          <div class="kpi-bar"><span data-fill="70"></span></div>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Manual effort cut</span>
+          <span class="kpi-value" data-target="80" data-suffix="%"><span class="num">0</span></span>
+          <div class="kpi-bar"><span data-fill="80"></span></div>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Core toolset</span>
+          <span class="kpi-value" data-target="6" data-suffix="+"><span class="num">0</span></span>
+          <div class="kpi-bar"><span data-fill="65"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-tag">01 — Overview</span>
+          <h2>Professional Summary</h2>
+        </div>
+      </div>
+      <div class="summary-panel reveal">
+        <p>Senior Data & Analytics Consultant with <span class="hl">8+ years</span> of experience delivering Business Intelligence, Data Analytics, Data Engineering, and Reporting solutions across <span class="hl">Banking, Financial Services, Government, Retail, and Healthcare</span>. Proven track record designing executive dashboards, KPI frameworks, automated reporting solutions, and scalable data models using Power BI, SQL, Python, DAX, Oracle, Teradata, and Snowflake.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-tag">02 — Track record</span>
+          <h2>Professional Experience</h2>
+        </div>
+      </div>
+
+      <div class="role-card reveal">
+        <div class="role-top">
+          <div>
+            <div class="role-title">Senior Consultant</div>
+            <div class="role-org">Deloitte Ireland</div>
+          </div>
+          <div class="role-dates">Sept 2021 — Present</div>
+        </div>
+        <div class="role-body">
+          <p class="role-intro">Delivered analytics, reporting, and data engineering solutions across banking, financial services, public sector, environmental analytics, and strategic benchmarking engagements.</p>
+          <div class="engagement">
+            <ul class="bullets">
+              <li>Implemented incremental ETL processing for a major Irish retail bank, improving operational efficiency.</li>
+              <li>Developed GDPR-compliant customer data retention and purge solutions.</li>
+              <li>Delivered geospatial financial accessibility analysis across Ireland using Central Bank and CSO datasets.</li>
+              <li>Built executive dashboards and KPI frameworks supporting strategic decision-making.</li>
+              <li>Automated reporting processes, reducing manual effort by approximately 80%.</li>
+              <li>Led analytics workstreams and mentored junior consultants.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-card reveal">
+        <div class="role-top">
+          <div>
+            <div class="role-title">Data Analyst</div>
+            <div class="role-org">Menarini Pharmaceutical</div>
+          </div>
+          <div class="role-dates">Jan 2018 — Aug 2020</div>
+        </div>
+        <div class="role-body">
+          <ul class="bullets">
+            <li>Developed ETL solutions using Oracle Data Integrator (ODI).</li>
+            <li>Built enterprise Power BI dashboards and KPI scorecards.</li>
+            <li>Delivered customer behaviour and revenue analytics dashboards.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-tag">03 — Toolset</span>
+          <h2>Technical Skills</h2>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-panel reveal">
+          <div class="skill-panel-head"><span class="skill-id">DB01</span><span class="skill-panel-title">Languages & Query</span></div>
+          <div class="tag-row">
+            <span class="tag">SQL (Oracle)</span>
+            <span class="tag">Teradata</span>
+            <span class="tag">HiveQL</span>
+            <span class="tag">Python</span>
+            <span class="tag">DAX</span>
+            <span class="tag">Power Query</span>
+          </div>
+        </div>
+        <div class="skill-panel reveal">
+          <div class="skill-panel-head"><span class="skill-id">BI02</span><span class="skill-panel-title">BI & Visualisation</span></div>
+          <div class="tag-row">
+            <span class="tag">Power BI</span>
+            <span class="tag">Excel</span>
+            <span class="tag">Snowflake</span>
+            <span class="tag">Data Modelling</span>
+          </div>
+        </div>
+        <div class="skill-panel reveal">
+          <div class="skill-panel-head"><span class="skill-id">EN03</span><span class="skill-panel-title">Engineering & Ops</span></div>
+          <div class="tag-row">
+            <span class="tag">Oracle Data Integrator</span>
+            <span class="tag">ETL Development</span>
+            <span class="tag">IBM Workload Scheduler</span>
+          </div>
+        </div>
+        <div class="skill-panel reveal">
+          <div class="skill-panel-head"><span class="skill-id">GV04</span><span class="skill-panel-title">Governance & Delivery</span></div>
+          <div class="tag-row">
+            <span class="tag">Data Governance</span>
+            <span class="tag">Git</span>
+            <span class="tag">Jira</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-tag">04 — Foundation</span>
+          <h2>Education & Certification</h2>
+        </div>
+      </div>
+      <div class="ed-grid">
+        <div class="ed-list reveal">
+          <div class="ed-row">
+            <div>
+              <div class="ed-degree">MSc in Business Analytics</div>
+              <div class="ed-school">University College Dublin</div>
+            </div>
+            <div class="ed-year">2021</div>
+          </div>
+          <div class="ed-row">
+            <div>
+              <div class="ed-degree">Post Graduate Diploma in Big Data Analytics</div>
+              <div class="ed-school">CDAC</div>
+            </div>
+            <div class="ed-year">2017</div>
+          </div>
+          <div class="ed-row">
+            <div>
+              <div class="ed-degree">Bachelor of Engineering, Information Technology</div>
+              <div class="ed-school">RGPV</div>
+            </div>
+            <div class="ed-year">2016</div>
+          </div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-badge">PL</div>
+          <div class="cert-name">Microsoft Certified: Power BI Data Analyst Associate</div>
+          <div class="cert-sub">PL-300</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <footer>
+      <div class="contact-panel reveal">
+        <span class="section-tag">05 — Next step</span>
+        <h2>Let's build your next dashboard.</h2>
+        <p>Based in Dublin on a Stamp 4 visa — available to start without sponsorship requirements. Open to Senior Consultant / Data & Analytics roles.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:contactsankalpraj@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/sankalpraj" target="_blank" rel="noopener">View LinkedIn</a>
+          <a class="btn btn-ghost" href="javascript:window.print()">Download / Print</a>
+        </div>
+      </div>
+      <p class="foot-meta">© 2026 Sankalp Raj Srivastava · Dublin, Ireland</p>
+    </footer>
+  </div>
+</main>
+
+<script>
+  // Count-up animation for KPI tiles + bar fill, triggered once on load
+  function animateKpis(){
+    document.querySelectorAll('.kpi-value').forEach(function(el){
+      var target = parseInt(el.getAttribute('data-target'), 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      var numEl = el.querySelector('.num');
+      var start = null;
+      var duration = 900;
+      function step(ts){
+        if(!start) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var val = Math.round(eased * target);
+        numEl.textContent = val + suffix;
+        if(progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+    document.querySelectorAll('.kpi-bar > span').forEach(function(bar){
+      var fill = bar.getAttribute('data-fill');
+      requestAnimationFrame(function(){ bar.style.width = fill + '%'; });
+    });
+  }
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if(reduceMotion){
+    document.querySelectorAll('.kpi-value .num').forEach(function(el){
+      var parent = el.closest('.kpi-value');
+      el.textContent = parent.getAttribute('data-target') + (parent.getAttribute('data-suffix') || '');
+    });
+    document.querySelectorAll('.kpi-bar > span').forEach(function(bar){
+      bar.style.width = bar.getAttribute('data-fill') + '%';
+    });
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  } else {
+    window.addEventListener('load', animateKpis);
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  }
+</script>
+
+</body>
+</html>
